@@ -55,7 +55,7 @@ export default function AdminLayout() {
           ))}
         </nav>
         <div className="p-3 border-t border-gray-700">
-          <button onClick={handleLogout} className="flex items-center gap-3 px-3 py-2.5 w-full rounded-lg text-sm font-medium text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors">
+          <button onClick={handleLogout} className="flex items-center gap-3 px-3 py-2.5 w-full rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white transition-colors">
             <LogOut size={17} /> Logout
           </button>
         </div>

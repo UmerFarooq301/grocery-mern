@@ -47,7 +47,7 @@
 //   res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, stats, "Order stats fetched"));
 // });
 
-import Order from "../models/order.model.js";
+
 import asyncHandler from "../utils/asyncHandler.js";
 import ApiResponse from "../utils/ApiResponse.js";
 import ApiError from "../utils/ApiError.js";
@@ -96,12 +96,7 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
 });
 
 export const verifyPayment = asyncHandler(async (req, res) => {
-  const order = await Order.findByIdAndUpdate(
-    req.params.id,
-    { paymentStatus: "paid" },
-    { new: true }
-  );
-  if (!order) throw new ApiError(404, "Order not found");
+  const order = await orderService.verifyPayment(req.params.id);
   res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, order, "Payment verified"));
 });
 
